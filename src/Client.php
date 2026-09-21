@@ -374,6 +374,21 @@ class Client
         $this->downloadFile($response['result']['file'], $targetFilename);
     }
 
+    /**
+     * 
+     * @param string $code
+     * @param integer $width
+     * @param integer $height
+     * @param string $format
+     * @param string $targetFilename
+     * @return void
+     */
+    public function convertHTMLToImage(string $code, int $width, int $height, string $format, string $targetFilename): void
+    {
+        $this->checkTargetFilename($targetFilename);
+        $response = $this->sendRequest('/v0/html-to-image', ['text' => $code, 'width' => $width, 'height' => $height, 'format' => $format]);
+        $this->downloadFile($response['result']['file'], $targetFilename);
+    }
 
     /**
      * 
