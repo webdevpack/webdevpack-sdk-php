@@ -273,7 +273,7 @@ class Client
      */
     public function minifyJavaScript(string $code): string
     {
-        $response = $this->sendRequest('/v0/js-minify-text', ['text' => $code]);
+        $response = $this->sendRequest('/v0/js-minify-code', ['code' => $code]);
         return $response['result']['text'];
     }
 
@@ -299,7 +299,7 @@ class Client
      */
     public function minifyCSS(string $code): string
     {
-        $response = $this->sendRequest('/v0/css-minify-text', ['text' => $code]);
+        $response = $this->sendRequest('/v0/css-minify-code', ['code' => $code]);
         return $response['result']['text'];
     }
 
@@ -355,7 +355,7 @@ class Client
     public function convertHTMLToPDF(string $code, string $targetFilename): void
     {
         $this->checkTargetFilename($targetFilename);
-        $response = $this->sendRequest('/v0/html-to-pdf', ['text' => $code]);
+        $response = $this->sendRequest('/v0/html-to-pdf', ['code' => $code]);
         $this->downloadFile($response['result']['file'], $targetFilename);
     }
 
@@ -386,7 +386,7 @@ class Client
     public function convertHTMLToImage(string $code, int $width, int $height, string $format, string $targetFilename): void
     {
         $this->checkTargetFilename($targetFilename);
-        $response = $this->sendRequest('/v0/html-to-image', ['text' => $code, 'width' => $width, 'height' => $height, 'format' => $format]);
+        $response = $this->sendRequest('/v0/html-to-image', ['code' => $code, 'width' => $width, 'height' => $height, 'format' => $format]);
         $this->downloadFile($response['result']['file'], $targetFilename);
     }
 
