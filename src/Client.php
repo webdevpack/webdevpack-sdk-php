@@ -274,7 +274,7 @@ class Client
     public function minifyJavaScript(string $code): string
     {
         $response = $this->sendRequest('/v0/js-minify-code', ['code' => $code]);
-        return $response['result']['text'];
+        return $response['result']['code'];
     }
 
     /**
@@ -300,7 +300,7 @@ class Client
     public function minifyCSS(string $code): string
     {
         $response = $this->sendRequest('/v0/css-minify-code', ['code' => $code]);
-        return $response['result']['text'];
+        return $response['result']['code'];
     }
 
     /**
